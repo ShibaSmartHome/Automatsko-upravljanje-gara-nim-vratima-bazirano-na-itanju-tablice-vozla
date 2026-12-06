@@ -1,0 +1,57 @@
+
+alias: LPR - TEST SA STANJEM VRATA I ZATVARANJE
+description: >-
+  Šalje impuls na Shelly kada Frigate prepozna Lovro Sibenik ili Tata, otvara
+  vrata, čeka 1 minutu i ponovno šalje impuls za zatvaranje.
+
+triggers:
+  # Pokretanje automatizacije na temelju MQTT poruke koju šalje Frigate.
+  - trigger: mqtt
+    options:
+      # MQTT tema na kojoj Frigate objavljuje podatke o praćenim objektima.
+      topic: frigate/tracked_object_update
+
+      # Provjera vrijednosti atributa "type" unutar JSON poruke.
+      # Automatizacija reagira samo na poruke tipa LPR.
+      value_template: '{{ value_json.type }}'
+      payload: lpr
+
+conditions:
+  # Provjera je li Frigate prepoznao poznato ime.
+  # Automatizacija se nastavlja samo ako je ime "Lovro Sibenik".
+  - condition: template
+    value_template: >-
+      {{ trigger.payload_json.name is defined and trigger.payload_json.name in
+      ['Lovro Sibenik'] }}
+
+  # Provjera trenutačnog stanja garažnih vrata.
+  # Stanje "off" označava da su vrata zatvorena.
+  # Time se sprječava slanje impulsa ako su vrata već otvorena.
+  - condition: state
+    entity_id: binary_sensor.senzor_garaza
+    state: 'off'
+
+actions:
+  # Slanje upravljačkog impulsa preko Shelly releja za otvaranje vrata.
+  - action: switch.turn_on
+    target:
+      entity_id: switch.garage_garage_doors_shelly
+
+  # Čekanje jedne minute kako bi vozilo moglo proći kroz garažu.
+  - delay:
+      minutes: 1
+
+  # Ponovna provjera stanja vrata nakon isteka jedne minute.
+  # Nastavak automatizacije moguć je samo ako su vrata otvorena.
+  - condition: state
+    entity_id: binary_sensor.senzor_garaza
+    state: 'on'
+
+  # Slanje drugog impulsa preko Shelly releja radi zatvaranja vrata.
+  - action: switch.turn_on
+    target:
+      entity_id: switch.garage_garage_doors_shelly
+
+# Način rada "single" sprječava pokretanje nove instance
+# automatizacije dok je prethodna još uvijek u tijeku.
+mode: single
