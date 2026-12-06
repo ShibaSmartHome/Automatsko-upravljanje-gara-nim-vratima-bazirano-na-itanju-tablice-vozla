@@ -1,0 +1,303 @@
+type: panel
+title: Garage
+path: garage
+icon: mdi:car-key
+badges: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sun.sun
+            state: below_horizon
+        card:
+          type: picture-elements
+          entity: binary_sensor.senzor_garaza
+          image: /local/garage_night_closed.jpg
+          state_image:
+            'off': /local/garage_night_closed.jpg
+            'on': /local/garage_night.jpg
+          elements:
+            - type: custom:mushroom-template-card
+              icon: >-
+                {{ 'mdi:garage-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else
+                'mdi:garage-variant' }}
+              badge_icon: >-
+                {{ 'mdi:lock-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else 'mdi:lock' }}
+              badge_color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              tap_action:
+                action: perform-action
+                perform_action: switch.turn_on
+                target:
+                  entity_id: switch.garage_garage_doors_shelly
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              features_position: bottom
+              multiline_secondary: false
+              style:
+                top: 33%
+                left: 84%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+            - type: custom:mushroom-template-card
+              entity: automation.lpr_test_sa_stanjem_vrata_i_zatvaranje
+              icon: mdi:cctv
+              color: >-
+                {{ 'green' if
+                is_state('automation.lpr_test_sa_stanjem_vrata_i_zatvaranje',
+                'on') else 'red' }}
+              tap_action:
+                action: toggle
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              style:
+                top: 15%
+                left: 63%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sun.sun
+            state: above_horizon
+          - condition: state
+            entity: weather.forecast_home
+            state:
+              - snowy
+              - snowy-rainy
+        card:
+          type: picture-elements
+          entity: binary_sensor.senzor_garaza
+          image: /local/garage_snow_closed.jpg
+          state_image:
+            'off': /local/garage_snow_closed.jpg
+            'on': /local/garage_snow.jpg
+          elements:
+            - type: custom:mushroom-template-card
+              icon: >-
+                {{ 'mdi:garage-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else
+                'mdi:garage-variant' }}
+              badge_icon: >-
+                {{ 'mdi:lock-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else 'mdi:lock' }}
+              badge_color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              tap_action:
+                action: perform-action
+                perform_action: switch.turn_on
+                target:
+                  entity_id: switch.garage_garage_doors_shelly
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              features_position: bottom
+              multiline_secondary: false
+              style:
+                top: 33%
+                left: 84%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+            - type: custom:mushroom-template-card
+              entity: automation.lpr_test_sa_stanjem_vrata_i_zatvaranje
+              icon: mdi:cctv
+              color: >-
+                {{ 'green' if
+                is_state('automation.lpr_test_sa_stanjem_vrata_i_zatvaranje',
+                'on') else 'red' }}
+              tap_action:
+                action: toggle
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              style:
+                top: 15%
+                left: 63%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sun.sun
+            state: above_horizon
+          - condition: state
+            entity: weather.forecast_home
+            state:
+              - rainy
+              - pouring
+              - lightning-rainy
+        card:
+          type: picture-elements
+          entity: binary_sensor.senzor_garaza
+          image: /local/garage_rain_closed.jpg
+          state_image:
+            'off': /local/garage_rain_closed.jpg
+            'on': /local/garage_rain.jpg
+          elements:
+            - type: custom:mushroom-template-card
+              icon: >-
+                {{ 'mdi:garage-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else
+                'mdi:garage-variant' }}
+              badge_icon: >-
+                {{ 'mdi:lock-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else 'mdi:lock' }}
+              badge_color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              tap_action:
+                action: perform-action
+                perform_action: switch.turn_on
+                target:
+                  entity_id: switch.garage_garage_doors_shelly
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              features_position: bottom
+              multiline_secondary: false
+              style:
+                top: 33%
+                left: 84%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+            - type: custom:mushroom-template-card
+              entity: automation.lpr_test_sa_stanjem_vrata_i_zatvaranje
+              icon: mdi:cctv
+              color: >-
+                {{ 'green' if
+                is_state('automation.lpr_test_sa_stanjem_vrata_i_zatvaranje',
+                'on') else 'red' }}
+              tap_action:
+                action: toggle
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              style:
+                top: 15%
+                left: 63%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sun.sun
+            state: above_horizon
+          - condition: state
+            entity: weather.forecast_home
+            state_not:
+              - snowy
+              - snowy-rainy
+              - rainy
+              - pouring
+              - lightning-rainy
+        card:
+          type: picture-elements
+          entity: binary_sensor.senzor_garaza
+          image: /local/garage_day_closed.jpg
+          state_image:
+            'off': /local/garage_day_closed.jpg
+            'on': /local/garage_day.jpg
+          elements:
+            - type: custom:mushroom-template-card
+              icon: >-
+                {{ 'mdi:garage-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else
+                'mdi:garage-variant' }}
+              badge_icon: >-
+                {{ 'mdi:lock-open-variant' if
+                is_state('binary_sensor.senzor_garaza', 'on') else 'mdi:lock' }}
+              badge_color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              tap_action:
+                action: perform-action
+                perform_action: switch.turn_on
+                target:
+                  entity_id: switch.garage_garage_doors_shelly
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              color: >-
+                {{ 'green' if is_state('binary_sensor.senzor_garaza', 'on') else
+                'blue' }}
+              features_position: bottom
+              multiline_secondary: false
+              style:
+                top: 33%
+                left: 84%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
+            - type: custom:mushroom-template-card
+              entity: automation.lpr_test_sa_stanjem_vrata_i_zatvaranje
+              icon: mdi:cctv
+              color: >-
+                {{ 'green' if
+                is_state('automation.lpr_test_sa_stanjem_vrata_i_zatvaranje',
+                'on') else 'red' }}
+              tap_action:
+                action: toggle
+              hold_action:
+                action: none
+              double_tap_action:
+                action: none
+              style:
+                top: 15%
+                left: 63%
+                --icon-size: 56px
+                --ha-card-background: transparent
+                --ha-card-border-width: 0px
+                --shape-color: rgba(0, 0, 0, 0.3)
+                --shape-color-disabled: rgba(0, 0, 0, 0.3)
+                box-shadow: none
